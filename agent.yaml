@@ -1,0 +1,27 @@
+# Agent manifest compatible with Google Cloud `agents-cli` (`google-agents-cli`) and ADK
+schema_version: "1.0"
+name: incident-commander
+display_name: IncidentCommander — Cloud SRE Triage & Remediation Agent
+description: >
+  Multi-agent ADK system for automated Cloud SRE incident triage, root-cause analysis,
+  self-evaluated remediation planning, and HITL-gated production rollback execution.
+framework: google-adk
+entrypoint:
+  module: incident_commander.agent
+  app: app
+  root_agent: root_agent
+runtime:
+  python_version: "3.11"
+  models:
+    fast: gemini-2.5-flash
+    reasoning: gemini-2.5-pro
+  session_backend: database
+  memory_backend: vertex_ai_memory_bank
+  resumable: true
+evaluation:
+  evalset: eval/golden_dataset.evalset.json
+  config: eval/test_config.json
+infrastructure:
+  iac_tool: terraform
+  iac_dir: infra/terraform
+  deployment_target: cloud_run

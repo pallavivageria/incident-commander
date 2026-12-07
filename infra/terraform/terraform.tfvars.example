@@ -1,0 +1,8 @@
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+environment             = "dev"
+service_name            = "incident-commander"
+container_image         = "us-central1-docker.pkg.dev/your-gcp-project-id/incident-commander-repo/incident-commander:latest"
+enable_model_armor      = true
+model_armor_template_id = ""
+vertex_agent_engine_id  = ""
